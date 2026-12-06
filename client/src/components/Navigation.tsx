@@ -24,7 +24,7 @@ export default function Navigation() {
   return (
     <nav
       className={`sticky top-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-background shadow-md" : "bg-background/95 backdrop-blur-sm"
+        isScrolled ? "bg-background shadow-md" : "bg-background/95 backdrop-blur-xs"
       }`}
       data-testid="nav-main"
     >

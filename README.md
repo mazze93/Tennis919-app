@@ -6,8 +6,8 @@
 
 ## Stack
 
-- **Frontend:** React 18 + TypeScript, Vite, Tailwind CSS, Radix UI (shadcn/ui)
-- **Backend:** Express + TypeScript (`server/`), sessions via `express-session`
+- **Frontend:** React 19 + TypeScript 7, Vite 8, Tailwind CSS 4, Radix UI (shadcn/ui)
+- **Backend:** Express 5 + TypeScript (`server/`); storage is in-memory (`MemStorage`) for now
 - **Database:** PostgreSQL (Neon serverless) with Drizzle ORM
 
 ## Development
@@ -21,7 +21,11 @@ npm run start      # serve the production build
 npm run db:push    # push Drizzle schema to the database
 ```
 
-Requires `DATABASE_URL` (PostgreSQL connection string) in the environment.
+`npm run db:push` requires `DATABASE_URL` (PostgreSQL connection string). Node `^20.19 || >=22.12`.
+
+CI (`.github/workflows/ci.yml`) type-checks, builds, boots the production server, and gates
+dependencies with `npm audit` plus [Theatre of Dependencies](https://github.com/mazze93/theatre-of-dependencies),
+which prints the scoped `overrides` patch whenever an advisory appears.
 
 ## Repo layout
 

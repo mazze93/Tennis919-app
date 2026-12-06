@@ -24,7 +24,7 @@ export default function Newsletter() {
     <section className="py-16 md:py-24 bg-gradient-to-br from-primary to-foreground" data-testid="section-newsletter">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
-          <Card className="border-primary-border bg-card/95 backdrop-blur-sm">
+          <Card className="border-primary-border bg-card/95 backdrop-blur-xs">
             <CardHeader className="gap-2">
               <div className="bg-secondary/20 rounded-full w-12 h-12 flex items-center justify-center mb-2">
                 <Mail className="h-6 w-6 text-secondary" />
@@ -55,7 +55,7 @@ export default function Newsletter() {
             </CardContent>
           </Card>
 
-          <Card className="border-accent-border bg-card/95 backdrop-blur-sm">
+          <Card className="border-accent-border bg-card/95 backdrop-blur-xs">
             <CardHeader className="gap-2">
               <div className="bg-accent/20 rounded-full w-12 h-12 flex items-center justify-center mb-2">
                 <TrendingUp className="h-6 w-6 text-accent" />
@@ -68,14 +68,14 @@ export default function Newsletter() {
             <CardContent>
               <div className="space-y-3 mb-4">
                 <div className="flex items-start gap-3">
-                  <Calendar className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                  <Calendar className="h-5 w-5 text-primary mt-0.5 shrink-0" />
                   <div>
                     <p className="font-medium text-foreground text-sm">Session History</p>
                     <p className="text-xs text-muted-foreground">View all past and upcoming lessons</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <TrendingUp className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                  <TrendingUp className="h-5 w-5 text-primary mt-0.5 shrink-0" />
                   <div>
                     <p className="font-medium text-foreground text-sm">Skill Progression</p>
                     <p className="text-xs text-muted-foreground">Track your improvement over time</p>

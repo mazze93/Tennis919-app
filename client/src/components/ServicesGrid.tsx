@@ -48,7 +48,7 @@ export default function ServicesGrid() {
                   <ul className="space-y-2">
                     {service.features.map((feature, idx) => (
                       <li key={idx} className="flex items-start gap-2 text-sm text-foreground">
-                        <div className="bg-primary/20 rounded-full w-1.5 h-1.5 mt-1.5 flex-shrink-0" />
+                        <div className="bg-primary/20 rounded-full w-1.5 h-1.5 mt-1.5 shrink-0" />
                         {feature}
                       </li>
                     ))}

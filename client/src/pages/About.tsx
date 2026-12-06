@@ -99,7 +99,7 @@ export default function About() {
                       <Card key={idx} className="hover-elevate transition-all">
                         <CardContent className="p-4">
                           <div className="flex gap-3">
-                            <Icon className="h-6 w-6 text-primary flex-shrink-0" />
+                            <Icon className="h-6 w-6 text-primary shrink-0" />
                             <div>
                               <h3 className="font-semibold text-foreground">{item.title}</h3>
                               <p className="text-sm text-muted-foreground">{item.description}</p>
