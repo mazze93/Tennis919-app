@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    # Weekly: new advisories land against an unchanged lockfile.
+    - cron: "17 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Type-check, build, smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - name: Production server answers
+        run: |
+          PORT=5919 NODE_ENV=production node dist/index.js &
+          for i in $(seq 1 20); do
+            curl -fsS -o /dev/null http://127.0.0.1:5919/ && exit 0
+            sleep 0.5
+          done
+          echo "server did not answer on :5919" >&2
+          exit 1
+
+  dependencies:
+    name: Dependency gate (npm audit + Theatre of Dependencies)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      # Zero-dependency tool, pinned to a commit. It reads package-lock.json,
+      # asks OSV.dev which versions carry advisories, and fails (exit 3) when
+      # the scoped overrides/bumps it proposes would leave the project OPEN.
+      # Its playbill prints the exact package.json patch when it fails.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: mazze93/theatre-of-dependencies
+          ref: e20907cd21685c8694ae59bffa67333753fed9fa
+          path: .theatre
+          persist-credentials: false
+      - name: Theatre of Dependencies
+        env:
+          NO_COLOR: "1"
+        run: node .theatre/bin/theatre.mjs scan . --no-anim --gate open
+      # Runs after the playbill so a failure still prints the fix.
+      - name: npm audit
+        run: npm audit --audit-level=moderate
