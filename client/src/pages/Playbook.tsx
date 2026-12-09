@@ -187,7 +187,7 @@ export default function Playbook() {
                       <ul className="space-y-2">
                         {feature.features.map((feat, i) => (
                           <li key={i} className="flex items-start gap-2 text-sm text-foreground">
-                            <div className="w-1.5 h-1.5 rounded-full bg-primary mt-1 flex-shrink-0" />
+                            <div className="w-1.5 h-1.5 rounded-full bg-primary mt-1 shrink-0" />
                             <span>{feat}</span>
                           </li>
                         ))}

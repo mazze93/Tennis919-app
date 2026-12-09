@@ -89,7 +89,7 @@ export default async function runApp(
   server.listen({
     port,
     host: "0.0.0.0",
-    reusePort: true,
+    reusePort: process.platform === "linux", // SO_REUSEPORT: ENOTSUP on macOS
   }, () => {
     log(`serving on port ${port}`);
   });

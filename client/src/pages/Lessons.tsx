@@ -56,7 +56,7 @@ export default function Lessons() {
                         <p className="text-sm font-semibold text-foreground mb-3">What's Included:</p>
                         {lesson.features.map((feature, idx) => (
                           <div key={idx} className="flex items-start gap-2 text-sm">
-                            <div className={`${lesson.color} rounded-full w-2 h-2 mt-1.5 flex-shrink-0`} />
+                            <div className={`${lesson.color} rounded-full w-2 h-2 mt-1.5 shrink-0`} />
                             <span className="text-foreground">{feature}</span>
                           </div>
                         ))}

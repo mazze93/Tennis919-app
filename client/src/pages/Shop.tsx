@@ -168,7 +168,7 @@ export default function Shop() {
                     const FeatureIcon = feature.Icon;
                     return (
                       <div key={idx} className="flex gap-3 items-start">
-                        <div className="w-8 h-8 flex-shrink-0 flex items-center justify-center">
+                        <div className="w-8 h-8 shrink-0 flex items-center justify-center">
                           <FeatureIcon className="h-6 w-6 text-white" />
                         </div>
                         <div>
@@ -202,7 +202,7 @@ export default function Shop() {
                     <div className="absolute top-3 right-3">
                       <Badge className="bg-teal-500 text-white font-semibold">{product.category}</Badge>
                     </div>
-                    <div className="absolute bottom-3 left-3 bg-white/95 backdrop-blur-sm rounded-lg px-4 py-2 shadow-lg">
+                    <div className="absolute bottom-3 left-3 bg-white/95 backdrop-blur-xs rounded-lg px-4 py-2 shadow-lg">
                       <p className="font-heading font-bold text-lg text-foreground">${product.price}</p>
                     </div>
                   </CardContent>
@@ -235,7 +235,7 @@ export default function Shop() {
         <section className="py-16 md:py-24 bg-gradient-to-br from-emerald-50 to-teal-50 border-t-4 border-emerald-400">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-12 flex items-start gap-3">
-              <Heart className="h-8 w-8 text-emerald-600 flex-shrink-0 mt-1" />
+              <Heart className="h-8 w-8 text-emerald-600 shrink-0 mt-1" />
               <div>
                 <h2 className="font-heading font-bold text-4xl text-emerald-900 mb-2">Community Fundraising Products</h2>
                 <p className="text-lg text-emerald-800 max-w-2xl">
@@ -284,7 +284,7 @@ export default function Shop() {
                   "Perfect for club members, parents, and community to support junior programs",
                 ].map((point, idx) => (
                   <li key={idx} className="flex gap-3">
-                    <Zap className="h-5 w-5 text-emerald-600 flex-shrink-0 mt-0.5" />
+                    <Zap className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
                     <span className="text-sm text-muted-foreground">{point}</span>
                   </li>
                 ))}
@@ -322,7 +322,7 @@ export default function Shop() {
                     <div className="space-y-2 mb-6">
                       {mfg.features.map((feature, i) => (
                         <div key={i} className="flex items-start gap-2 text-sm text-foreground">
-                          <div className="w-1.5 h-1.5 rounded-full bg-blue-600 mt-1 flex-shrink-0" />
+                          <div className="w-1.5 h-1.5 rounded-full bg-blue-600 mt-1 shrink-0" />
                           {feature}
                         </div>
                       ))}
@@ -377,7 +377,7 @@ export default function Shop() {
               ].map((item, idx) => (
                 <Card key={idx} className="border-card-border hover-elevate">
                   <CardContent className="p-6 flex gap-6">
-                    <div className="flex-shrink-0 w-12 h-12 bg-primary text-primary-foreground rounded-full flex items-center justify-center">
+                    <div className="shrink-0 w-12 h-12 bg-primary text-primary-foreground rounded-full flex items-center justify-center">
                       <span className="font-heading font-bold">{item.step}</span>
                     </div>
                     <div className="flex-1">

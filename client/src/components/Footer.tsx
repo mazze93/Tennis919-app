@@ -42,7 +42,7 @@ export default function Footer() {
             <h3 className="font-heading font-semibold text-lg mb-4">Location</h3>
             <div className="space-y-3 text-sm">
               <div className="flex items-start gap-2">
-                <MapPin className="h-4 w-4 mt-0.5 flex-shrink-0 text-background/80" />
+                <MapPin className="h-4 w-4 mt-0.5 shrink-0 text-background/80" />
                 <div>
                   <p className="text-background/90 font-medium">{EXTERNAL_LINKS.location.name}</p>
                   <p className="text-background/70">{EXTERNAL_LINKS.location.address}</p>
@@ -50,7 +50,7 @@ export default function Footer() {
                 </div>
               </div>
               <div className="flex items-start gap-2">
-                <Clock className="h-4 w-4 mt-0.5 flex-shrink-0 text-background/80" />
+                <Clock className="h-4 w-4 mt-0.5 shrink-0 text-background/80" />
                 <div>
                   <p className="text-background/90">7 Days a Week</p>
                   <p className="text-background/70">Flexible scheduling available</p>
@@ -63,13 +63,13 @@ export default function Footer() {
             <h3 className="font-heading font-semibold text-lg mb-4">Contact</h3>
             <div className="space-y-3 text-sm">
               <div className="flex items-center gap-2">
-                <Mail className="h-4 w-4 flex-shrink-0 text-background/80" />
+                <Mail className="h-4 w-4 shrink-0 text-background/80" />
                 <a href={`mailto:${EXTERNAL_LINKS.contact.email}`} className="text-background/80 hover:text-background transition-colors" data-testid="link-email">
                   {EXTERNAL_LINKS.contact.email}
                 </a>
               </div>
               <div className="flex items-center gap-2">
-                <Phone className="h-4 w-4 flex-shrink-0 text-background/80" />
+                <Phone className="h-4 w-4 shrink-0 text-background/80" />
                 <a href={`tel:${EXTERNAL_LINKS.contact.phone}`} className="text-background/80 hover:text-background transition-colors" data-testid="link-phone">
                   {EXTERNAL_LINKS.contact.phoneFormatted}
                 </a>
